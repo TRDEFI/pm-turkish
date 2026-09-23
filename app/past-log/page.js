@@ -3,8 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-const SUPABASE_URL = 'https://aeykrdfsghbmrnjcxqyu.supabase.co';
-const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFleWtyZGZzZ2hibXJuamN4cXl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0OTQxMTMsImV4cCI6MjA5MTA3MDExM30.DAA_oUpX3FGv-kaK_ap2XcQJLB7n7uwPPy76xP4j5zc';
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
 async function supabaseQuery(endpoint, params = { select: '*', order: 'created_at.desc', limit: 50 }) {
   const qs = new URLSearchParams(params).toString();

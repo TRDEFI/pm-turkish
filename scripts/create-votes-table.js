@@ -1,6 +1,6 @@
 // Create votes table via Supabase SQL endpoint
-const SERVICE_ROLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnbGl2ZWJkdWtveGRqbWFzeWNqIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NjU1MDc5OCwiZXhwIjoyMDkyMTI2Nzk4fQ.YeNipgylfxoo0_djERQXm8l3BiQZelrp0_zy63ww7oM';
-const SUPABASE_URL = 'https://hglivebdukoxdjmasycj.supabase.co';
+const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const SUPABASE_URL = process.env.SUPABASE_URL || '';
 
 async function runSql(sql) {
   const res = await fetch(`${SUPABASE_URL}/sql`, {
